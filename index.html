@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Transcribe Widget</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.0.0/dist/markdown-it.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        paper: { light: '#faf9f6', dark: '#050505' }, // Updated dark paper to almost black
+                        ink: { light: '#18181b', dark: '#e4e4e7' }, // Slightly softer white for text
+                        accent: { 
+                            blue: '#2563eb', // Blue 600 - Primary
+                            indigo: '#4f46e5', // Indigo 600 - Secondary
+                            light: '#60a5fa'   // Blue 400 - For Dark Mode highlights
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles & Markdown Typography */
+        body { transition: background-color 0.4s ease, color 0.4s ease; min-height: 100vh; }
+        
+        /* Dark Mode: Almost Black with Subtle Top Spotlight */
+        .dark body { 
+            background-color: #020202; /* Pure almost black */
+            background-image: radial-gradient(circle at 50% -10%, #172033 0%, #020202 40%); /* Subtle blueish glow at top */
+            background-attachment: fixed;
+            color: #e4e4e7; 
+        }
+        
+        body:not(.dark) { background-color: #faf9f6; color: #18181b; }
+        
+        /* Markdown Styles */
+        .prose h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1.5rem; font-style: italic; line-height: 1.1; }
+        .prose h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.5rem; }
+        .dark .prose h2 { border-color: #27272a; }
+        .prose p, .prose ul, .prose ol { margin-bottom: 1.5rem; line-height: 1.8; font-weight: 300; font-size: 1.1rem; color: #52525b; }
+        .dark .prose p, .dark .prose ul, .dark .prose ol { color: #d4d4d8; } /* Better readability in dark mode */
+        .prose strong { color: #18181b; font-weight: 600; }
+        .dark .prose strong { color: #fff; }
+        .prose ul { list-style-type: disc; padding-left: 1.5rem; }
+        .prose li { margin-bottom: 0.5rem; }
+        .prose hr { margin: 3rem 0; border-color: #f3f4f6; }
+        .dark .prose hr { border-color: #27272a; }
+        
+        /* Updated Blockquote to Blue Theme */
+        .prose blockquote { border-left: 4px solid #2563eb; padding-left: 1rem; font-style: italic; background: rgba(37, 99, 235, 0.05); padding: 1rem; border-radius: 0 1rem 1rem 0; }
+        .dark .prose blockquote { background: rgba(37, 99, 235, 0.1); border-left-color: #60a5fa; }
+
+        /* Custom Scrollbar for Textarea (Blue) */
+        textarea::-webkit-scrollbar { width: 8px; }
+        textarea::-webkit-scrollbar-track { background: transparent; }
+        textarea::-webkit-scrollbar-thumb { background-color: rgba(37, 99, 235, 0.3); border-radius: 20px; }
+        .dark textarea::-webkit-scrollbar-thumb { background-color: rgba(96, 165, 250, 0.3); }
+
+        /* Loader (Blue) */
+        .loader {
+            border: 3px solid rgba(37, 99, 235, 0.1);
+            border-left-color: #2563eb;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        .dark .loader { border-left-color: #60a5fa; border-color: rgba(96, 165, 250, 0.1); }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+        "react-markdown": "https://esm.sh/react-markdown@^10.1.0"
+      }
+    }
+    </script>
+</head>
+<body class="antialiased selection:bg-accent-blue/30 dark:selection:bg-accent-light/30">
+    <!-- ID changed from app-root to root to match index.tsx -->
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+</body>
+</html>

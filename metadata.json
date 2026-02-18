@@ -1,0 +1,5 @@
+{
+  "name": "OE Gemini Transcribe",
+  "description": "A minimalist application for transcribing and summarizing YouTube videos using different study methodologies and the Google Gemini API.",
+  "requestFramePermissions": []
+}
