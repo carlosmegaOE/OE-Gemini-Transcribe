@@ -1,75 +1,75 @@
-# 🐛 Relatório de Bug: UI Desaparece após Conclusão (Ghost UI)
+# 🐛 Bug Report: UI Disappears After Completion (Ghost UI)
 
-**Data:** Atual
-**Severidade:** Alta (Bloqueante)
-**Componente:** `App.tsx`
-**Status:** ✅ Resolvido
+**Date:** Current
+**Severity:** High (Blocking)
+**Component:** `App.tsx`
+**Status:** ✅ Resolved
 
 ---
 
-## 1. O Problema (Sintoma)
-Ao clicar em "Iniciar Análise", o fluxo parecia funcionar perfeitamente:
-1.  A barra de progresso avançava.
-2.  Os logs no console mostravam que a API do Gemini retornava os dados corretamente.
-3.  O "Resumo Rápido" era gerado.
-4.  **O ERRO:** No momento exato em que o status mudava para `SUCCESS` (100%), todo o componente de resultado (`ResultDisplay`) desaparecia da tela, deixando um espaço em branco.
+## 1. The Problem (Symptom)
+When clicking "Start Analysis", the flow seemed to work perfectly:
+1.  The progress bar advanced.
+2.  Console logs showed the Gemini API returning data correctly.
+3.  The "Quick Summary" was generated.
+4.  **THE ERROR:** At the exact moment the status changed to `SUCCESS` (100%), the entire result component (`ResultDisplay`) disappeared from the screen, leaving a blank space.
 
-## 2. A Causa Raiz (Técnica)
+## 2. The Root Cause (Technical)
 
-O problema foi causado por uma falha no gerenciamento de estado do React combinada com uma renderização condicional estrita.
+The problem was caused by a flaw in React state management combined with strict conditional rendering.
 
-### A Lógica de Renderização:
-O componente `ResultDisplay` só era renderizado se **uma** das seguintes condições fosse verdadeira:
+### Rendering Logic:
+The `ResultDisplay` component was only rendered if **one** of the following conditions was true:
 ```typescript
 {(result || status === LoadingState.PROCESSING) && (
     <div ref={resultRef}>...</div>
 )}
 ```
 
-### O Fluxo Falho no `handleSubmit`:
+### The Flawed Flow in `handleSubmit`:
 ```typescript
-// Código com Bug
-const fullText = await analyzeTranscript(textInput); // Variável local recebe dados
-// ... (geração de resumo usando fullText) ...
-setStatus(LoadingState.SUCCESS); // Status muda para SUCCESS
+// Buggy Code
+const fullText = await analyzeTranscript(textInput); // Local variable gets data
+// ... (summary generation using fullText) ...
+setStatus(LoadingState.SUCCESS); // Status changes to SUCCESS
 ```
 
-**O que aconteceu:**
-1.  A variável local `fullText` tinha os dados, mas o **State do React (`result`)** continuava como uma string vazia `""`.
-2.  Quando `setStatus` mudou para `SUCCESS`:
-    *   `status === PROCESSING` virou `false`.
-    *   `result` (estado) era `""` (falsy).
-3.  Resultado da condição: `(false || false) = false`. O componente foi desmontado do DOM.
+**What happened:**
+1.  The local variable `fullText` had data, but the **React State (`result`)** remained an empty string `""`.
+2.  When `setStatus` changed to `SUCCESS`:
+    *   `status === PROCESSING` became `false`.
+    *   `result` (state) was `""` (falsy).
+3.  Condition result: `(false || false) = false`. The component was unmounted from the DOM.
 
-## 3. A Solução (Fix)
+## 3. The Solution (Fix)
 
-Foi adicionada a atualização explícita do estado logo após o recebimento dos dados da API:
+Explicit state update was added immediately after receiving data from the API:
 
 ```typescript
-// Código Corrigido em App.tsx
+// Corrected Code in App.tsx
 const fullText = await analyzeTranscript(textInput);
 
-console.log("✅ [DEBUG] Análise recebida:", fullText.length);
-setResult(fullText); // <--- LINHA CRÍTICA ADICIONADA
+console.log("✅ [DEBUG] Analysis received:", fullText.length);
+setResult(fullText); // <--- CRITICAL LINE ADDED
 
-// ... resto do código
+// ... rest of code
 ```
 
-## 4. Lições Aprendidas e Prevenção
+## 4. Lessons Learned and Prevention
 
-1.  **Variáveis Locais vs. State:** Nunca confie apenas em variáveis locais (`const data = ...`) para lógica que afeta a UI. Se a UI precisa mostrar o dado, ele **deve** estar no `useState`.
-2.  **Logs de Debug:** Os logs adicionados (`console.log`) foram essenciais para provar que a API estava funcionando e isolar o problema no Frontend.
-3.  **Fragilidade de Condicionais:** Condições de renderização baseadas em "existência de dados" (`result && ...`) podem ser perigosas se o estado não for sincronizado perfeitamente.
-    *   *Sugestão Futura:* Considerar usar apenas `status === SUCCESS` para renderizar o resultado, tornando o código menos dependente do conteúdo da string.
+1.  **Local Variables vs. State:** Never rely solely on local variables (`const data = ...`) for logic affecting UI. If the UI needs to show data, it **must** be in `useState`.
+2.  **Debug Logs:** Added logs (`console.log`) were essential to prove the API was working and isolate the problem in the Frontend.
+3.  **Conditional Fragility:** Rendering conditions based on "data existence" (`result && ...`) can be dangerous if state is not perfectly synchronized.
+    *   *Future Suggestion:* Consider using only `status === SUCCESS` to render the result, making the code less dependent on string content.
 
 ---
 
-## 5. Snippet de Verificação (Para Futuro Debug)
+## 5. Verification Snippet (For Future Debug)
 
-Se a UI sumir novamente, verifique este bloco no `App.tsx`:
+If the UI disappears again, check this block in `App.tsx`:
 
 ```typescript
-// Verifique se setResult está sendo chamado ANTES de setStatus(SUCCESS)
+// Check if setResult is called BEFORE setStatus(SUCCESS)
 setResult(fullText); 
 // ...
 setStatus(LoadingState.SUCCESS);

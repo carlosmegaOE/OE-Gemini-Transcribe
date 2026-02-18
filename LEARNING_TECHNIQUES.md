@@ -1,151 +1,151 @@
-# 🧠 Manual de Técnicas de Aprendizado Acelerado & Prompts
+# 🧠 Accelerated Learning Techniques & Prompts Manual
 
-Este documento detalha as 10 técnicas de retenção de conhecimento utilizadas pelo motor de IA do **Gemini Transcribe**. 
+This document details the 10 knowledge retention techniques used by the **Gemini Transcribe** AI engine.
 
-Abaixo de cada técnica, você encontrará um **"Snippet de Prompt"** pronto para uso. Você pode copiar esses blocos e colá-los em qualquer LLM (ChatGPT, Claude, Gemini Advanced) para forçar esse tipo de raciocínio.
+Below each technique, you will find a **"Prompt Snippet"** ready for use. You can copy these blocks and paste them into any LLM (ChatGPT, Claude, Gemini Advanced) to force this type of reasoning.
 
 ---
 
-## 1. Princípio de Pareto (Lei 80/20)
-**O que é:** A ideia de que 80% dos resultados vêm de 20% das causas. No aprendizado, significa que você não precisa memorizar tudo, mas sim identificar os 20% de conceitos cruciais que explicam 80% do assunto.
-**Aplicação no App:** "Resumo Executivo".
+## 1. Pareto Principle (80/20 Rule)
+**What it is:** The idea that 80% of results come from 20% of causes. In learning, it means you don't need to memorize everything, but rather identify the 20% of crucial concepts that explain 80% of the subject.
+**App Application:** "Executive Summary".
 
 📋 **Prompt Snippet:**
 ```markdown
-### Análise 80/20 (Pareto)
-Identifique os 20% de informação deste conteúdo que entregam 80% do valor total.
-- **A Grande Tese:** Qual é o único argumento central que, se removido, faz o conteúdo perder o sentido?
-- **O Insight de Ouro:** Qual é a informação mais valiosa e acionável aqui?
+### 80/20 Analysis (Pareto)
+Identify the 20% of information in this content that delivers 80% of the total value.
+- **The Big Thesis:** What is the single central argument that, if removed, makes the content lose its meaning?
+- **The Golden Insight:** What is the most valuable and actionable piece of information here?
 ```
 
 ---
 
-## 2. Técnica Feynman (Simplificação)
-**O que é:** Se você não consegue explicar algo de forma simples, você não entendeu. Richard Feynman defendia o uso de analogias e linguagem livre de jargões para garantir a compreensão real, não apenas a memorização de termos.
-**Aplicação no App:** "Explicação Simplificada".
+## 2. Feynman Technique (Simplification)
+**What it is:** If you can't explain something simply, you haven't understood it. Richard Feynman advocated using analogies and jargon-free language to ensure real comprehension, not just term memorization.
+**App Application:** "Simplified Explanation".
 
 📋 **Prompt Snippet:**
 ```markdown
-### Explicação Feynman
-Atue como se estivesse explicando este conceito para uma criança de 12 anos inteligente ou para um leigo em uma mesa de bar.
-- Use **analogias do mundo real** (ex: "O DNA é como um manual de instruções da IKEA...").
-- Evite jargões técnicos. Se precisar usar um termo técnico, defina-o imediatamente entre parênteses.
+### Feynman Explanation
+Act as if you were explaining this concept to a smart 12-year-old or a layperson at a bar.
+- Use **real-world analogies** (e.g., "DNA is like an IKEA instruction manual...").
+- Avoid technical jargon. If you must use a technical term, define it immediately in parentheses.
 ```
 
 ---
 
-## 3. Elaborative Interrogation (Interrogação Elaborativa)
-**O que é:** O ato de constantemente perguntar "Por que isso é verdade?" e "Como isso funciona?". Isso força o cérebro a criar conexões causais entre o novo conceito e o que você já sabe, fortalecendo a memória de longo prazo.
-**Aplicação no App:** "Deep Dive / Interrogação".
+## 3. Elaborative Interrogation
+**What it is:** The act of constantly asking "Why is this true?" and "How does this work?". This forces the brain to create causal connections between the new concept and what you already know, strengthening long-term memory.
+**App Application:** "Deep Dive / Interrogation".
 
 📋 **Prompt Snippet:**
 ```markdown
-### Interrogação Elaborativa (Deep Dive)
-Selecione os 3 conceitos mais complexos ou contra-intuitivos do texto e aplique a técnica dos "5 Porquês":
-1. **Conceito:** [Nome]
-   - *Por que isso é verdade?* [Explicação Causal]
-   - *Como isso se conecta com o conceito anterior?* [Conexão]
-   - *Qual seria a consequência se isso FOSSE MENTIRA?* [Prova por contradição]
+### Elaborative Interrogation (Deep Dive)
+Select the 3 most complex or counter-intuitive concepts from the text and apply the "5 Whys" technique:
+1. **Concept:** [Name]
+   - *Why is this true?* [Causal Explanation]
+   - *How does this connect to the previous concept?* [Connection]
+   - *What would be the consequence if this were FALSE?* [Proof by contradiction]
 ```
 
 ---
 
-## 4. Active Recall (Recuperação Ativa)
-**O que é:** Testar a si mesmo *antes* ou *logo após* consumir o conteúdo, em vez de apenas reler passivamente. O esforço de tentar lembrar fortalece as vias neurais.
-**Aplicação no App:** "Quiz de Fixação".
+## 4. Active Recall
+**What it is:** Testing yourself *before* or *right after* consuming content, rather than just passively re-reading. The effort to retrieve strengthens neural pathways.
+**App Application:** "Fixation Quiz".
 
 📋 **Prompt Snippet:**
 ```markdown
 ### Active Recall Quiz
-Gere 5 perguntas desafiadoras sobre o conteúdo.
-**Regras:**
-1. As perguntas não podem ser de "Sim/Não". Devem exigir explicação.
-2. Não mostre a resposta imediatamente após a pergunta. Agrupe as respostas no final ou esconda-as com uma tag de Spoiler, se possível.
+Generate 5 challenging questions about the content.
+**Rules:**
+1. Questions cannot be "Yes/No". They must require explanation.
+2. Do not show the answer immediately after the question. Group answers at the end or hide them with a Spoiler tag if possible.
 ```
 
 ---
 
-## 5. Método Cornell (Notas Estruturadas)
-**O que é:** Um sistema de anotação que divide o papel em: Notas (conteúdo), Pistas (palavras-chave/perguntas laterais) e Resumo. Facilita a revisão rápida cobrindo a coluna de notas e olhando apenas as pistas.
-**Aplicação no App:** "Notas Estruturadas".
+## 5. Cornell Method (Structured Notes)
+**What it is:** A note-taking system that divides the paper into: Notes (content), Cues (keywords/side questions), and Summary. Facilitates quick review by covering the notes column and looking only at cues.
+**App Application:** "Structured Notes".
 
 📋 **Prompt Snippet:**
 ```markdown
-### Notas Cornell Adaptadas
-Estruture a saída em duas "colunas" lógicas:
-- **Coluna da Esquerda (Gatilhos):** Palavras-chave, datas importantes ou perguntas essenciais.
-- **Coluna da Direita (Notas):** A explicação expandida correspondente ao gatilho.
+### Adapted Cornell Notes
+Structure the output into two logical "columns":
+- **Left Column (Triggers):** Keywords, important dates, or essential questions.
+- **Right Column (Notes):** The expanded explanation corresponding to the trigger.
 ```
 
 ---
 
-## 6. Dual Coding (Codificação Dupla)
-**O que é:** Combinar representações verbais e visuais. Como LLMs são baseados em texto, simulamos isso usando formatação rica, emojis e estruturação espacial para ajudar o cérebro a "ver" a estrutura do texto.
-**Aplicação no App:** Uso intensivo de Emojis, Negrito e Markdown.
+## 6. Dual Coding
+**What it is:** Combining verbal and visual representations. Since LLMs are text-based, we simulate this using rich formatting, emojis, and spatial structuring to help the brain "see" the text structure.
+**App Application:** Intensive use of Emojis, Bold, and Markdown.
 
 📋 **Prompt Snippet:**
 ```markdown
-### Formatação Visual (Dual Coding)
-Não me dê um bloco de texto sólido.
-- Use emojis pertinentes para cada seção para criar âncoras visuais.
-- Use **Negrito** para termos técnicos.
-- Use listas (bullets) para quebrar a complexidade.
+### Visual Formatting (Dual Coding)
+Do not give me a solid block of text.
+- Use pertinent emojis for each section to create visual anchors.
+- Use **Bold** for technical terms.
+- Use lists (bullets) to break down complexity.
 ```
 
 ---
 
-## 7. Concrete Examples (Exemplos Concretos)
-**O que é:** Ideias abstratas são difíceis de lembrar. Conectar conceitos a exemplos concretos do mundo real torna a memória "pegajosa".
-**Aplicação no App:** "Aplicações Práticas".
+## 7. Concrete Examples
+**What it is:** Abstract ideas are hard to remember. Connecting concepts to concrete real-world examples makes memory "sticky".
+**App Application:** "Practical Applications".
 
 📋 **Prompt Snippet:**
 ```markdown
-### Concretização
-Para cada conceito teórico apresentado, forneça um **Exemplo do Mundo Real**.
-- Se o texto for teórico, crie um estudo de caso hipotético.
-- Mostre o conceito em ação.
+### Concretization
+For each theoretical concept presented, provide a **Real World Example**.
+- If the text is theoretical, create a hypothetical case study.
+- Show the concept in action.
 ```
 
 ---
 
-## 8. Spaced Repetition (Repetição Espaçada)
-**O que é:** Revisar o conteúdo em intervalos crescentes (hoje, amanhã, semana que vem).
-**Aplicação no App:** Embora o app não controle o tempo, a criação de *Flashcards* e *Action Items* prepara o material para ser inserido em sistemas de repetição (como Anki).
+## 8. Spaced Repetition
+**What it is:** Reviewing content at increasing intervals (today, tomorrow, next week).
+**App Application:** While the app doesn't control time, creating *Flashcards* and *Action Items* prepares material for insertion into repetition systems (like Anki).
 
 📋 **Prompt Snippet:**
 ```markdown
-### Preparação para Anki / Flashcards
-Crie 5 pares de Frente/Verso ideais para cartões de memória:
-- **Frente:** [Pergunta ou Conceito]
-- **Verso:** [Resposta curta e objetiva]
+### Anki / Flashcards Preparation
+Create 5 Front/Back pairs ideal for flashcards:
+- **Front:** [Question or Concept]
+- **Back:** [Short and objective answer]
 ```
 
 ---
 
-## 9. Metacognição (Pensar sobre o Pensar)
-**O que é:** Refletir sobre o próprio processo de aprendizado e as limitações do conteúdo. Envolve questionar o viés do autor e o que falta na explicação.
-**Aplicação no App:** "Crítica e Contrapontos".
+## 9. Metacognition (Thinking about Thinking)
+**What it is:** Reflecting on the learning process itself and the limitations of the content. Involves questioning author bias and what is missing from the explanation.
+**App Application:** "Critique and Counterpoints".
 
 📋 **Prompt Snippet:**
 ```markdown
-### Análise Metacognitiva
-- **Advogado do Diabo:** Quais são as falhas lógicas desse argumento?
-- **O que NÃO foi dito:** O que o autor omitiu propositalmente?
-- **Viés:** Qual é a perspectiva ou interesse do autor aqui?
+### Metacognitive Analysis
+- **Devil's Advocate:** What are the logical flaws in this argument?
+- **What was NOT said:** What did the author purposefully omit?
+- **Bias:** What is the author's perspective or interest here?
 ```
 
 ---
 
-## 10. Interleaving (Prática Entrelaçada)
-**O que é:** Misturar diferentes tópicos ou tipos de problemas em vez de focar em um só por muito tempo (block practice).
-**Aplicação no App:** O app estrutura o conteúdo variando entre Teoria (Pareto/Interrogação), Prática (Exemplos) e Teste (Active Recall), criando um fluxo entrelaçado de leitura.
+## 10. Interleaving
+**What it is:** Mixing different topics or types of problems instead of focusing on just one for too long (block practice).
+**App Application:** The app structures content varying between Theory (Pareto/Interrogation), Practice (Examples), and Test (Active Recall), creating an interleaved reading flow.
 
 📋 **Prompt Snippet:**
 ```markdown
-### Estrutura Entrelaçada
-Ao explicar o conteúdo, alterne entre:
-1. Definição Teórica.
-2. Exemplo Prático imediato.
-3. Uma pergunta de teste rápida sobre o que acabou de ser lido.
-Não agrupe toda a teoria no começo e todos os exemplos no final.
+### Interleaved Structure
+When explaining content, alternate between:
+1. Theoretical Definition.
+2. Immediate Practical Example.
+3. A quick test question about what was just read.
+Do not group all theory at the beginning and all examples at the end.
 ```
